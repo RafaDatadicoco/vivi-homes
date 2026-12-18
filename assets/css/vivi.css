@@ -1,0 +1,1240 @@
+/* ViVi Homes — Guesty Plugin Styles */
+
+:root {
+    --vivi-green:       #bedb00;
+    --vivi-green-dark:  #0d2d00;
+    --vivi-green-hover: #aac400;
+    --vivi-dark:        #1A1A1A;
+    --vivi-gray:        #6B6B6B;
+    --vivi-light:       #F7F7F5;
+    --vivi-border:      #E5E5E0;
+    --vivi-white:       #FFFFFF;
+    --vivi-radius:      10px;
+    --vivi-font:        'Montserrat', sans-serif;
+}
+
+/* ── FONT ────────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+.vivi-search-box, .vivi-listings-wrap, .vivi-single,
+.vivi-card, .vivi-stats-grid, .vivi-map-container {
+    font-family: var(--vivi-font);
+}
+
+/* ── BUSCADOR ────────────────────────────────────────────────────────────── */
+.vivi-search-box {
+    background: var(--vivi-white);
+    border: 1px solid var(--vivi-border);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 20px rgba(0,0,0,.06);
+    font-family: var(--vivi-font);
+}
+.vivi-search-inner {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+.vivi-search-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 160px;
+}
+.vivi-search-field label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--vivi-gray);
+    font-family: var(--vivi-font);
+}
+.vivi-search-field select,
+.vivi-search-field input[type="date"] {
+    border: 1px solid var(--vivi-border);
+    border-radius: var(--vivi-radius);
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--vivi-dark);
+    background: var(--vivi-white);
+    outline: none;
+    transition: border-color .2s;
+    font-family: var(--vivi-font);
+}
+.vivi-search-field select:focus,
+.vivi-search-field input:focus { border-color: var(--vivi-green); }
+
+/* Segunda fila del buscador: nombre, tipo de estancia y piscina */
+.vivi-search-extra { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--vivi-border); }
+.vivi-search-extra .vivi-search-name { flex: 2; min-width: 220px; }
+.vivi-search-field input[type="search"] {
+    border: 1px solid var(--vivi-border);
+    border-radius: var(--vivi-radius);
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--vivi-dark);
+    background: var(--vivi-white);
+    outline: none;
+    transition: border-color .2s;
+    font-family: var(--vivi-font);
+    width: 100%;
+    box-sizing: border-box;
+}
+.vivi-search-field input[type="search"]::placeholder { color: #9a9a95; }
+.vivi-search-check {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border: 1px solid var(--vivi-border); border-radius: var(--vivi-radius);
+    font-size: 14px; color: var(--vivi-dark); cursor: pointer; background: var(--vivi-white);
+    font-family: var(--vivi-font); white-space: nowrap; user-select: none;
+}
+.vivi-search-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--vivi-green-dark, #1a3a00); cursor: pointer; }
+.vivi-search-check:has(input:checked) { border-color: var(--vivi-green); background: #f6fbd9; }
+
+.vivi-search-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--vivi-green) !important;
+    color: var(--vivi-green-dark) !important;
+    border: none;
+    border-radius: var(--vivi-radius);
+    padding: 11px 24px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, transform .1s;
+    white-space: nowrap;
+    font-family: var(--vivi-font);
+}
+.vivi-search-btn:hover {
+    background: var(--vivi-green-hover) !important;
+    transform: translateY(-1px);
+}
+
+/* ── LISTADO ─────────────────────────────────────────────────────────────── */
+.vivi-listings-wrap { width: 100%; font-family: var(--vivi-font); }
+.vivi-results-count {
+    font-size: 14px;
+    color: var(--vivi-gray);
+    margin-bottom: 20px;
+    font-family: var(--vivi-font);
+}
+.vivi-results-count span { font-weight: 700; color: var(--vivi-dark); }
+
+.vivi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+/* ── CARD ────────────────────────────────────────────────────────────────── */
+.vivi-card {
+    background: var(--vivi-white);
+    border: 1px solid var(--vivi-border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    font-family: var(--vivi-font);
+}
+.vivi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(0,0,0,.12);
+}
+.vivi-card-img {
+    position: relative;
+    aspect-ratio: 16/10;
+    overflow: hidden;
+}
+.vivi-card-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform .4s;
+    display: block;
+}
+.vivi-card:hover .vivi-card-img img { transform: scale(1.05); }
+
+/* Badge */
+.vivi-badge {
+    position: absolute;
+    top: 14px; left: 14px;
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .06em;
+    padding: 5px 12px; border-radius: 20px; z-index: 2;
+    font-family: var(--vivi-font);
+}
+.vivi-badge--featured { background: var(--vivi-green); color: var(--vivi-green-dark); }
+.vivi-badge--new      { background: var(--vivi-green); color: var(--vivi-green-dark); }
+
+/* Favorito */
+.vivi-fav-btn {
+    position: absolute; top: 12px; right: 12px;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(255,255,255,.9); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2; transition: background .2s, transform .2s;
+    backdrop-filter: blur(4px);
+}
+.vivi-fav-btn:hover { background: #fff; transform: scale(1.1); }
+.vivi-fav-btn svg { color: #aaa; transition: color .2s, fill .2s; }
+.vivi-fav-btn.active svg { fill: #e74c3c; stroke: #e74c3c; color: #e74c3c; }
+
+/* Card body */
+.vivi-card-body { padding: 16px 18px 18px; }
+.vivi-card-location {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 12px; color: var(--vivi-gray); margin-bottom: 6px;
+}
+.vivi-card-title {
+    font-size: 16px; font-weight: 700;
+    color: var(--vivi-dark); margin: 0 0 12px; line-height: 1.35;
+}
+.vivi-card-title a { color: inherit; text-decoration: none; transition: color .2s; }
+.vivi-card-title a:hover { color: var(--vivi-green-dark); }
+
+.vivi-card-specs {
+    display: flex; flex-wrap: wrap; gap: 10px 16px;
+    font-size: 13px; color: var(--vivi-gray);
+    margin-bottom: 14px; padding-bottom: 14px;
+    border-bottom: 1px solid var(--vivi-border);
+}
+.vivi-card-specs span { display: flex; align-items: center; gap: 5px; }
+.vivi-card-specs svg { color: var(--vivi-green); flex-shrink: 0; }
+/* Iconos de servicios clave en la tarjeta: mismo tamaño que los de camas, baños y huéspedes.
+   El SVG de la ficha mide 30px; aquí se fuerza a 14px (solo dentro de la tarjeta). */
+.vivi-card-specs .vivi-ico {
+    width: 14px !important; height: 14px !important;
+    min-width: 14px; stroke-width: 2;
+}
+
+.vivi-card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+}
+.vivi-card-price { display: flex; align-items: baseline; gap: 4px; }
+.vivi-price-amount { font-size: 22px; font-weight: 700; color: var(--vivi-green-dark); }
+.vivi-price-night  { font-size: 13px; color: var(--vivi-gray); }
+.vivi-price-from   { font-size: 12px; color: var(--vivi-gray); }
+
+.vivi-card-rating {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 13px; color: var(--vivi-dark);
+}
+.vivi-card-rating span { color: var(--vivi-gray); }
+
+/* ── FICHA INDIVIDUAL ────────────────────────────────────────────────────── */
+.vivi-single { max-width: 1200px; margin: 0 auto; font-family: var(--vivi-font); }
+
+/* Galería hero */
+.vivi-gallery-hero { margin-bottom: 24px; }
+.vivi-gallery-main-wrap {
+    position: relative; width: 100%;
+    aspect-ratio: 3/2; max-height: 720px; background: #111;   /* 3/2 = proporción de una foto normal: se ve casi entera (antes 16/7, muy panorámico) */
+    border-radius: 14px; overflow: hidden; margin-bottom: 10px;
+}
+.vivi-main-photo {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block; transition: opacity .3s;
+}
+.vivi-gallery-prev, .vivi-gallery-next {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background: rgba(255,255,255,.85); border: none; border-radius: 50%;
+    width: 40px; height: 40px; font-size: 22px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 3; transition: background .2s;
+}
+.vivi-gallery-prev { left: 14px; }
+.vivi-gallery-next { right: 14px; }
+.vivi-gallery-prev:hover, .vivi-gallery-next:hover { background: #fff; }
+.vivi-gallery-counter {
+    position: absolute; bottom: 14px; right: 14px;
+    background: rgba(0,0,0,.5); color: #fff;
+    font-size: 12px; padding: 4px 10px; border-radius: 20px;
+}
+.vivi-gallery-strip {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
+}
+.vivi-thumb-strip {
+    width: 110px; height: 72px; object-fit: cover;
+    border-radius: 8px; cursor: pointer; flex-shrink: 0;
+    border: 2px solid transparent; opacity: .7; transition: all .2s;
+}
+.vivi-thumb-strip:hover, .vivi-thumb-strip.active {
+    opacity: 1; border-color: var(--vivi-green);
+}
+
+/* Breadcrumb */
+.vivi-breadcrumb {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: #888; margin-bottom: 16px;
+    font-family: var(--vivi-font);
+}
+.vivi-breadcrumb a { color: var(--vivi-green-dark); text-decoration: none; }
+.vivi-breadcrumb a:hover { text-decoration: underline; }
+
+/* Header ficha */
+.vivi-single-header { margin-bottom: 20px; }
+.vivi-single-rating {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 14px; margin-bottom: 10px;
+}
+.vivi-single-rating strong { color: #1a1a1a; }
+.vivi-single-rating span   { color: #888; }
+.vivi-single-title {
+    font-size: 28px; font-weight: 700; color: #1a1a1a;
+    margin: 0 0 10px; line-height: 1.3; font-family: var(--vivi-font);
+}
+.vivi-single-location {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 14px; color: #666;
+}
+
+/* Specs bar */
+.vivi-single-specs {
+    display: flex; gap: 0; margin-bottom: 32px;
+    border: 1px solid #e5e5e0; border-radius: 12px; overflow: hidden;
+}
+.vivi-spec {
+    flex: 1; padding: 16px 12px;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    text-align: center; border-right: 1px solid #e5e5e0;
+}
+.vivi-spec:last-child { border-right: none; }
+.vivi-spec div { display: flex; flex-direction: column; gap: 2px; }
+.vivi-spec strong { font-size: 16px; color: #1a1a1a; font-weight: 700; }
+.vivi-spec span   { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: .04em; }
+
+/* Body layout */
+.vivi-single-body {
+    display: grid; grid-template-columns: 1fr 360px;
+    gap: 40px; align-items: flex-start;
+}
+.vivi-single-content { min-width: 0; }
+
+/* Sections */
+.vivi-section { margin-bottom: 36px; padding-bottom: 36px; border-bottom: 1px solid #e5e5e0; }
+.vivi-section:last-child { border-bottom: none; }
+.vivi-section h2 {
+    font-size: 20px; font-weight: 700; color: #1a1a1a;
+    margin: 0 0 16px; padding-bottom: 12px;
+    border-bottom: 2px solid var(--vivi-green); display: inline-block;
+    font-family: var(--vivi-font);
+}
+.vivi-section p { font-size: 15px; color: #555; line-height: 1.8; margin: 0 0 12px; }
+
+/* Amenidades */
+.vivi-amenities {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 12px;
+}
+.vivi-amenity {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: #333; padding: 10px 14px;
+    background: #f8f8f6; border-radius: 8px;
+}
+
+/* Mapa */
+.vivi-map-wrap { border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
+.vivi-address-text {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; color: #666; margin: 8px 0 0;
+}
+
+/* Sidebar booking */
+.vivi-single-sidebar { position: sticky; top: 24px; }
+.vivi-booking-box {
+    background: #fff; border: 1px solid #e5e5e0;
+    border-radius: 16px; padding: 24px;
+    box-shadow: 0 4px 30px rgba(0,0,0,.1);
+    font-family: var(--vivi-font);
+}
+.vivi-booking-price {
+    display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px;
+}
+.vivi-price-big  { font-size: 28px; font-weight: 700; color: var(--vivi-green-dark); }
+.vivi-price-per  { font-size: 14px; color: #888; }
+.vivi-booking-rating {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 13px; color: #555; margin-bottom: 20px;
+}
+.vivi-booking-fields  { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+.vivi-booking-dates   { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vivi-booking-field   { display: flex; flex-direction: column; gap: 5px; }
+.vivi-booking-field label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .05em; color: #888; font-family: var(--vivi-font);
+}
+.vivi-booking-field input,
+.vivi-booking-field select {
+    border: 1px solid #e0e0d8; border-radius: 8px;
+    padding: 10px 12px; font-size: 14px; color: #1a1a1a;
+    background: #fff; outline: none; transition: border-color .2s;
+    font-family: var(--vivi-font);
+}
+.vivi-booking-field input:focus,
+.vivi-booking-field select:focus { border-color: var(--vivi-green); }
+
+.vivi-book-btn {
+    width: 100%; background: var(--vivi-green); color: var(--vivi-green-dark);
+    border: none; border-radius: 10px; padding: 14px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    transition: background .2s; margin-bottom: 12px;
+    font-family: var(--vivi-font);
+}
+.vivi-book-btn:hover { background: var(--vivi-green-hover); }
+.vivi-booking-note {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: #999; justify-content: center;
+}
+
+/* ── BÚSQUEDA ACTIVA ─────────────────────────────────────────────────────── */
+.vivi-search-active {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    background: #f8fae8; border: 1px solid var(--vivi-green);
+    border-radius: 10px; padding: 12px 16px;
+    font-size: 14px; color: #555; margin-bottom: 16px;
+    font-family: var(--vivi-font);
+}
+.vivi-search-active strong { color: #1a1a1a; }
+.vivi-clear-search {
+    margin-left: auto; color: #999; font-size: 13px;
+    text-decoration: none; padding: 4px 10px;
+    border: 1px solid #ddd; border-radius: 20px; transition: all .2s;
+}
+.vivi-clear-search:hover { color: #333; border-color: #999; }
+
+/* ── LOADING ─────────────────────────────────────────────────────────────── */
+.vivi-loading { text-align: center; padding: 48px 0; }
+.vivi-spinner {
+    width: 36px; height: 36px;
+    border: 3px solid var(--vivi-border);
+    border-top-color: var(--vivi-green);
+    border-radius: 50%;
+    animation: vivi-spin .8s linear infinite;
+    margin: 0 auto 14px;
+}
+@keyframes vivi-spin { to { transform: rotate(360deg); } }
+.vivi-no-results { text-align: center; padding: 48px 0; color: var(--vivi-gray); font-size: 15px; }
+
+/* ── VIVI COUNT ──────────────────────────────────────────────────────────── */
+.vivi-count-number { font-size: inherit; font-weight: 700; color: var(--vivi-green-dark); }
+
+/* ── VIVI STATS ──────────────────────────────────────────────────────────── */
+.vivi-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+.vivi-stat-card {
+    display: flex; align-items: center; gap: 14px;
+    background: #fff; border: 1px solid #e5e5e0;
+    border-radius: 12px; padding: 16px 18px;
+    text-decoration: none; color: inherit;
+    transition: transform .2s, box-shadow .2s;
+    font-family: var(--vivi-font);
+}
+.vivi-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,.08);
+    border-color: var(--vivi-green);
+}
+.vivi-stat-icon { flex-shrink: 0; }
+.vivi-stat-info { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.vivi-stat-city  { font-size: 15px; font-weight: 600; color: #1a1a1a; }
+.vivi-stat-count { font-size: 13px; color: #888; }
+
+/* ── VIVI MAP ────────────────────────────────────────────────────────────── */
+.vivi-map-container { background: #f0f0ec; }
+.vivi-marker-pin { width: 20px; height: 27px; transform-origin: 50% 100%; transition: transform .15s; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.35)); }
+.vivi-marker-pin svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.vivi-marker-pin path   { fill: #bedb00; }        /* verde ViVi; para otro tono, cambia solo este color (antes: gris oscuro #3a3a38) */
+.vivi-marker-pin circle { fill: #fff; }
+.vivi-marker:hover .vivi-marker-pin { transform: scale(1.18); }
+/* Respaldo: si la página sigue sirviendo el mapa antiguo desde la caché (un div vacío), el pin se dibuja igualmente */
+.vivi-marker-pin:empty {
+    margin: 9px 0 0 8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath fill='%23bedb00' d='M12 31C12 31 3 19.5 3 12a9 9 0 0 1 18 0c0 7.5-9 19-9 19z'/%3E%3Ccircle cx='12' cy='12' r='3.3' fill='%23fff'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.leaflet-popup-content-wrapper { border-radius: 12px !important; padding: 0 !important; overflow: hidden; }
+.leaflet-popup-content { margin: 0 !important; width: 240px !important; }
+.vivi-map-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
+.vivi-map-card-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.vivi-map-card-body strong { font-size: 13px; color: #1a1a1a; line-height: 1.3; }
+.vivi-map-card-body span   { font-size: 12px; color: #888; }
+.vivi-map-card-body em     { font-size: 13px; color: var(--vivi-green-dark); font-style: normal; font-weight: 600; }
+.vivi-map-card-body a      { font-size: 13px; color: var(--vivi-green-dark); text-decoration: none; font-weight: 600; margin-top: 4px; }
+.vivi-map-card-body a:hover { text-decoration: underline; }
+
+/* ── VIVI_T inline reset ─────────────────────────────────────────────────── */
+.elementor-heading-title span,
+h1 > span, h2 > span, h3 > span, h4 > span, p > span {
+    display: inline;
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    color: inherit !important;
+    line-height: inherit !important;
+    box-shadow: none !important;
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
+@media (max-width: 960px) {
+    .vivi-single-body { grid-template-columns: 1fr; }
+    .vivi-single-sidebar { position: static; }
+    .vivi-single-title { font-size: 22px; }
+    .vivi-single-specs { flex-wrap: wrap; }
+    .vivi-spec { min-width: 100px; }
+}
+@media (max-width: 600px) {
+    .vivi-grid { grid-template-columns: 1fr; }
+    .vivi-gallery-main-wrap { aspect-ratio: 4/3; }
+    .vivi-booking-dates { grid-template-columns: 1fr; }
+    .vivi-amenities { grid-template-columns: 1fr; }
+    .vivi-search-inner { flex-direction: column; align-items: stretch; }
+    .vivi-search-field { min-width: 100%; }
+    .vivi-search-btn { width: 100%; justify-content: center; }
+    .vivi-search-extra .vivi-search-name { min-width: 100%; }
+    .vivi-search-check { justify-content: flex-start; }
+}
+
+/* ── GALERÍA CON SLIDES ──────────────────────────────────────────────────── */
+.vivi-slides-container {
+    position: relative;
+    width: 100%; height: 100%;
+}
+.vivi-slide {
+    display: none;
+    width: 100%; height: 100%;
+    position: absolute; top: 0; left: 0;
+}
+.vivi-slide.active {
+    display: block;
+}
+.vivi-slide img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+}
+
+/* ── BOOKING CARD MEJORADA ───────────────────────────────────────────────── */
+.vivi-booking-box {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.vivi-booking-dates {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.vivi-booking-field input[type="date"],
+.vivi-booking-field select {
+    width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+    font-size: 13px;
+    padding: 10px 10px;
+}
+.vivi-booking-field {
+    width: 100%;
+}
+
+/* ── AMENIDADES COLOR CORRECTO ───────────────────────────────────────────── */
+.vivi-amenity svg { color: #bedb00 !important; stroke: #bedb00 !important; }
+.vivi-amenity { border-left: 3px solid #bedb00; }
+
+/* ── CONTADOR DE HUÉSPEDES ESTILO GUESTY ─────────────────────────────────── */
+.vivi-guests-field { position: relative; }
+
+.vivi-booking-box .vivi-guests-trigger {
+    width: 100% !important;
+    display: flex !important; align-items: center !important; justify-content: space-between !important;
+    border: 1px solid #e0e0d8 !important; border-radius: 8px !important;
+    padding: 10px 12px !important; font-size: 14px !important; color: #1a1a1a !important;
+    background: #fff !important; cursor: pointer !important;
+    font-family: var(--vivi-font) !important;
+    transition: border-color .2s !important;
+    box-shadow: none !important;
+    text-align: left !important;
+    font-weight: 400 !important;
+}
+.vivi-booking-box .vivi-guests-trigger:hover,
+.vivi-booking-box .vivi-guests-trigger:focus {
+    border-color: var(--vivi-green) !important;
+    background: #fff !important;
+    color: #1a1a1a !important;
+}
+.vivi-booking-box .vivi-guests-trigger svg { color: #888 !important; flex-shrink: 0; }
+.vivi-booking-box .vivi-guests-trigger span { color: #1a1a1a !important; }
+
+.vivi-booking-box .vivi-guests-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0; right: 0;
+    background: #fff !important;
+    border: 1px solid #e5e5e0 !important;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.15);
+    padding: 16px;
+    z-index: 20;
+}
+.vivi-booking-box .vivi-guests-panel.open { display: block; }
+
+.vivi-guest-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0ec;
+}
+.vivi-guest-row:last-child { border-bottom: none; }
+
+.vivi-guest-label {
+    display: flex; flex-direction: column; gap: 2px;
+}
+.vivi-guest-label strong { font-size: 14px; color: #1a1a1a !important; font-weight: 600; }
+.vivi-guest-label span   { font-size: 12px; color: #999 !important; }
+
+.vivi-guest-counter {
+    display: flex; align-items: center; gap: 12px;
+}
+.vivi-booking-box .vivi-count-btn {
+    width: 28px !important; height: 28px !important;
+    border: 1px solid #ddd !important; border-radius: 50% !important;
+    background: #fff !important; cursor: pointer !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    font-size: 16px !important; color: #555 !important; line-height: 1 !important;
+    transition: all .15s !important;
+    padding: 0 !important;
+    min-width: 28px !important;
+    box-shadow: none !important;
+}
+.vivi-booking-box .vivi-count-btn:hover {
+    border-color: var(--vivi-green) !important;
+    background: var(--vivi-green) !important;
+    color: var(--vivi-green-dark) !important;
+}
+.vivi-count-val {
+    min-width: 20px; text-align: center;
+    font-size: 14px; font-weight: 600; color: #1a1a1a !important;
+}
+
+/* ── SELECTOR DE MONEDA ──────────────────────────────────────────────────── */
+.vivi-currency-wrap { display: inline-block; font-family: var(--vivi-font); }
+.vivi-currency-select {
+    border: 1px solid var(--vivi-border) !important;
+    border-radius: 8px !important;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--vivi-green-dark) !important;
+    background: #fff !important;
+    font-family: var(--vivi-font) !important;
+    cursor: pointer;
+    outline: none;
+    transition: border-color .2s;
+}
+.vivi-currency-select:hover,
+.vivi-currency-select:focus { border-color: var(--vivi-green) !important; }
+
+/* ── FLUJO DE RESERVA EN 3 PASOS ─────────────────────────────────────────── */
+.vivi-booking-box .vivi-step { display: none; }
+.vivi-booking-box .vivi-step.active { display: block; }
+
+.vivi-back-link {
+    background: none !important; border: none !important; box-shadow: none !important;
+    padding: 0 !important; margin: 0 0 10px !important;
+    font-size: 13px !important; font-weight: 600 !important;
+    color: var(--vivi-green-dark) !important; cursor: pointer;
+    font-family: var(--vivi-font) !important;
+}
+.vivi-back-link:hover { text-decoration: underline; }
+
+.vivi-step-title {
+    font-size: 16px; font-weight: 700; line-height: 1.35;
+    color: var(--vivi-green-dark); margin: 0 0 14px; font-family: var(--vivi-font);
+}
+
+/* Resumen de la estancia */
+.vivi-sum-meta {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px;
+    padding: 12px 14px; margin-bottom: 14px;
+    background: #f8f8f6; border-radius: 10px;
+}
+.vivi-sum-meta div { display: flex; flex-direction: column; gap: 2px; }
+.vivi-sum-meta span {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .05em; color: #888;
+}
+.vivi-sum-meta strong { font-size: 13px; color: #1a1a1a; }
+
+/* Desglose de precio */
+.vivi-sum-lines { margin-bottom: 12px; }
+.vivi-sum-row {
+    display: flex; justify-content: space-between; gap: 12px;
+    padding: 6px 0; font-size: 14px; color: #333;
+}
+.vivi-sum-sub { font-size: 13px; color: #777; padding-left: 10px; }
+.vivi-sum-total {
+    margin-top: 6px; padding-top: 12px; border-top: 1px solid #e5e5e0;
+    font-size: 18px; font-weight: 700; color: var(--vivi-green-dark);
+}
+.vivi-sum-cancel { font-size: 12px; color: #777; margin: 0 0 16px; }
+.vivi-sum-cancel strong { color: #333; }
+
+/* Formulario */
+#vivi-inquiry-form .vivi-booking-field { margin-bottom: 12px; }
+#vivi-inquiry-form textarea {
+    width: 100%; box-sizing: border-box; resize: vertical;
+    border: 1px solid #e0e0d8; border-radius: 8px;
+    padding: 10px 12px; font-size: 14px; color: #1a1a1a;
+    background: #fff; outline: none; font-family: var(--vivi-font);
+    transition: border-color .2s;
+}
+#vivi-inquiry-form textarea:focus { border-color: var(--vivi-green); }
+
+.vivi-check {
+    display: flex; align-items: flex-start; gap: 8px;
+    margin: 0 0 10px; font-size: 12px; line-height: 1.5; color: #555;
+    cursor: pointer; text-transform: none; letter-spacing: 0; font-weight: 400;
+}
+.vivi-check input { margin-top: 3px; flex-shrink: 0; accent-color: #bedb00; }
+.vivi-check a { color: var(--vivi-green-dark); text-decoration: underline; }
+
+/* Campo trampa para bots: fuera de pantalla */
+.vivi-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+
+#vivi-submit-btn { margin-top: 6px; }
+.vivi-book-btn:disabled { opacity: .65; cursor: wait; }
+
+/* Errores */
+.vivi-booking-error {
+    margin-top: 12px; padding: 10px 12px; border-radius: 8px;
+    background: #fff4f2; border: 1px solid #f0c4bd;
+    font-size: 13px; line-height: 1.5; color: #8a2b1c;
+}
+.vivi-booking-error[hidden] { display: none; }
+.vivi-fallback-link { display: inline-block; margin-top: 6px; color: var(--vivi-green-dark); font-weight: 600; text-decoration: underline; }
+
+/* Gracias */
+.vivi-step-3 { text-align: center; padding: 6px 0 4px; }
+.vivi-thanks-logo { display: block; max-width: 120px; height: auto; margin: 0 auto 14px; }
+.vivi-thanks-check { display: block; margin: 0 auto 12px; }
+.vivi-step-3 h3 { font-size: 18px; font-weight: 700; color: var(--vivi-green-dark); margin: 0 0 10px; font-family: var(--vivi-font); }
+.vivi-step-3 p { font-size: 13px; line-height: 1.6; color: #555; margin: 0 0 8px; }
+
+/* ── Reforzar estilos frente al tema (botones type="button"/"submit" y campos) ── */
+.vivi-booking-box .vivi-book-btn {
+    display: block !important;
+    width: 100% !important;
+    background: var(--vivi-green) !important;
+    color: var(--vivi-green-dark) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 14px !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    font-family: var(--vivi-font) !important;
+    box-shadow: none !important;
+    text-transform: none !important;
+    cursor: pointer;
+}
+.vivi-booking-box .vivi-book-btn:hover,
+.vivi-booking-box .vivi-book-btn:focus {
+    background: var(--vivi-green-hover) !important;
+    color: var(--vivi-green-dark) !important;
+}
+.vivi-booking-box .vivi-book-btn:disabled { opacity: .65; cursor: wait; }
+
+.vivi-booking-box .vivi-booking-field input[type="date"],
+.vivi-booking-box .vivi-booking-field input[type="text"],
+.vivi-booking-box .vivi-booking-field input[type="email"],
+.vivi-booking-box .vivi-booking-field input[type="tel"],
+.vivi-booking-box .vivi-booking-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #e0e0d8;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: #1a1a1a;
+    background: #fff;
+    box-shadow: none;
+    font-family: var(--vivi-font);
+}
+.vivi-booking-box .vivi-booking-field input[type="date"]:focus,
+.vivi-booking-box .vivi-booking-field input[type="text"]:focus,
+.vivi-booking-box .vivi-booking-field input[type="email"]:focus,
+.vivi-booking-box .vivi-booking-field input[type="tel"]:focus,
+.vivi-booking-box .vivi-booking-field textarea:focus {
+    border-color: var(--vivi-green);
+    outline: none;
+}
+
+/* ══ BOTONES: todos los estados (hover, foco, pulsado) ═══════════════════════
+   El tema/Elementor pinta de rosa los botones al pasar el ratón, enfocarlos o
+   pulsarlos. Aquí se fijan los colores de cada botón del plugin en cada estado. */
+
+/* Buscar */
+.vivi-search-btn:hover, .vivi-search-btn:focus, .vivi-search-btn:active {
+    background: var(--vivi-green-hover) !important;
+    color: var(--vivi-green-dark) !important;
+    box-shadow: none !important;
+}
+
+/* Reservar / Enviar */
+.vivi-booking-box .vivi-book-btn:active {
+    background: var(--vivi-green-hover) !important;
+    color: var(--vivi-green-dark) !important;
+}
+
+/* Selector de huéspedes */
+.vivi-booking-box .vivi-guests-trigger:active {
+    background: #fff !important;
+    color: #1a1a1a !important;
+}
+
+/* Botones + y − (primero foco/pulsado, después hover, que gana en verde) */
+.vivi-booking-box .vivi-count-btn:focus,
+.vivi-booking-box .vivi-count-btn:active {
+    background: #fff !important;
+    color: #555 !important;
+    border-color: #ddd !important;
+}
+.vivi-booking-box .vivi-count-btn:hover {
+    background: var(--vivi-green) !important;
+    color: var(--vivi-green-dark) !important;
+    border-color: var(--vivi-green) !important;
+}
+
+/* Flechas de la galería */
+.vivi-gallery-prev, .vivi-gallery-next { color: #1a1a1a !important; }
+.vivi-gallery-prev:hover, .vivi-gallery-next:hover,
+.vivi-gallery-prev:focus, .vivi-gallery-next:focus,
+.vivi-gallery-prev:active, .vivi-gallery-next:active {
+    background: #fff !important;
+    color: #1a1a1a !important;
+    box-shadow: none !important;
+}
+
+/* Corazón de favoritos */
+.vivi-fav-btn:hover, .vivi-fav-btn:focus, .vivi-fav-btn:active {
+    background: #fff !important;
+    box-shadow: none !important;
+}
+
+/* Enlace "Atrás" */
+.vivi-back-link:hover, .vivi-back-link:focus, .vivi-back-link:active {
+    background: none !important;
+    color: var(--vivi-green-dark) !important;
+    box-shadow: none !important;
+}
+
+/* Foco visible para teclado, con la marca */
+.vivi-single button:focus-visible,
+.vivi-search-box button:focus-visible,
+.vivi-card button:focus-visible {
+    outline: 2px solid var(--vivi-green-dark) !important;
+    outline-offset: 2px;
+}
+
+/* ══ SERVICIOS CON ICONOS ════════════════════════════════════════════════════ */
+.vivi-section-amenities .vivi-amenities {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px 12px;
+}
+.vivi-section-amenities .vivi-amenity {
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 6px 4px;
+    background: transparent;
+    border-left: none;
+    border-radius: 0;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.35;
+    color: #333;
+}
+.vivi-section-amenities .vivi-amenity .vivi-ico {
+    color: var(--vivi-green);
+    stroke: var(--vivi-green) !important;
+    flex-shrink: 0;
+}
+.vivi-section-amenities .vivi-amenity.is-extra { display: none !important; }
+.vivi-section-amenities.is-expanded .vivi-amenity.is-extra { display: flex !important; }
+
+.vivi-amenities-toggle {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--vivi-green-dark) !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    font-family: var(--vivi-font) !important;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.vivi-amenities-toggle:hover, .vivi-amenities-toggle:focus, .vivi-amenities-toggle:active {
+    background: none !important;
+    color: var(--vivi-green-dark) !important;
+}
+.vivi-amenities-toggle .vivi-t-less { display: none; }
+.vivi-section-amenities.is-expanded .vivi-amenities-toggle .vivi-t-more { display: none; }
+.vivi-section-amenities.is-expanded .vivi-amenities-toggle .vivi-t-less { display: inline; }
+
+/* ══ NORMAS DE LA CASA ═══════════════════════════════════════════════════════ */
+.vivi-rules {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 20px 12px;
+}
+.vivi-rule {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.35;
+    color: #333;
+}
+.vivi-rule-ico { position: relative; display: inline-flex; }
+.vivi-rule--yes .vivi-ico { color: var(--vivi-green); stroke: var(--vivi-green) !important; }
+.vivi-rule--no .vivi-ico  { color: #9a9a90; stroke: #9a9a90 !important; }
+.vivi-rule--no .vivi-rule-ico::after {
+    content: "";
+    position: absolute;
+    left: -3px; right: -3px; top: 50%;
+    height: 2px;
+    background: #9a9a90;
+    transform: rotate(-45deg);
+}
+.vivi-rule--info .vivi-ico { color: #9a9a90; stroke: #9a9a90 !important; }
+.vivi-subhead {
+    font-size: 15px; font-weight: 700; color: #1a1a1a;
+    margin: 22px 0 8px; font-family: var(--vivi-font);
+}
+
+/* ══ RESEÑAS DE LA FICHA ═════════════════════════════════════════════════════ */
+.vivi-reviews-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; }
+.vivi-reviews-score { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; color: #1a1a1a; }
+.vivi-reviews-score svg { flex: 0 0 auto; }
+.vivi-reviews-count { font-size: 14px; color: #666; }
+.vivi-reviews-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.vivi-review { background: #fff; border: 1px solid #e7e7e2; border-radius: 14px; padding: 18px 20px; }
+.vivi-review-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.vivi-review-name { font-size: 14px; font-weight: 700; color: #1a1a1a; }
+.vivi-review-stars { display: inline-flex; gap: 1px; }
+.vivi-review-meta { font-size: 12px; color: #888; margin-bottom: 10px; }
+.vivi-review-text { font-size: 14px; line-height: 1.6; color: #444; margin: 0; white-space: pre-line; }
+.vivi-review.is-extra { display: none; }
+.vivi-section-reviews.is-expanded .vivi-review.is-extra { display: block; }
+.vivi-reviews-toggle {
+    display: inline-block; margin-top: 20px; padding: 0 !important; background: none !important; border: none !important;
+    box-shadow: none !important; color: var(--vivi-green-dark) !important; font-size: 14px !important; font-weight: 700 !important;
+    font-family: var(--vivi-font) !important; text-decoration: underline; cursor: pointer;
+}
+.vivi-reviews-toggle:hover, .vivi-reviews-toggle:focus, .vivi-reviews-toggle:active { background: none !important; color: var(--vivi-green-dark) !important; }
+.vivi-reviews-toggle .vivi-t-less { display: none; }
+.vivi-section-reviews.is-expanded .vivi-reviews-toggle .vivi-t-more { display: none; }
+.vivi-section-reviews.is-expanded .vivi-reviews-toggle .vivi-t-less { display: inline; }
+@media (max-width: 700px) { .vivi-reviews-grid { grid-template-columns: 1fr; } }
+
+@media (max-width: 600px) {
+    .vivi-section-amenities .vivi-amenities { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ══ CALENDARIO DE DISPONIBILIDAD ════════════════════════════════════════════ */
+.vivi-booking-box .vivi-dates-input { cursor: pointer; }
+
+.flatpickr-calendar {
+    font-family: var(--vivi-font, 'Montserrat', sans-serif);
+    border-radius: 14px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.18);
+    border: 1px solid #e5e5e0;
+    z-index: 99999;
+}
+.flatpickr-calendar:before, .flatpickr-calendar:after { display: none; }
+
+/* Selección: llegada y salida en verde de marca, días intermedios en tono claro */
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange,
+.flatpickr-day.selected:hover,
+.flatpickr-day.startRange:hover,
+.flatpickr-day.endRange:hover {
+    background: #bedb00 !important;
+    border-color: #bedb00 !important;
+    color: #0d2d00 !important;
+    font-weight: 700;
+}
+.flatpickr-day.inRange {
+    background: #f1f7c6 !important;
+    border-color: #f1f7c6 !important;
+    box-shadow: -5px 0 0 #f1f7c6, 5px 0 0 #f1f7c6 !important;
+    color: #0d2d00 !important;
+}
+.flatpickr-day.today:not(.selected) { border-color: #0d2d00; }
+.flatpickr-day:hover:not(.flatpickr-disabled):not(.selected):not(.startRange):not(.endRange) {
+    background: #eef5b8;
+    border-color: #eef5b8;
+}
+
+/* Días que no se pueden elegir */
+.flatpickr-day.flatpickr-disabled,
+.flatpickr-day.flatpickr-disabled:hover { color: #c9c9c0; cursor: not-allowed; background: transparent; }
+
+/* Días ocupados: tachados, como en Guesty */
+.flatpickr-day.vivi-blocked,
+.flatpickr-day.vivi-blocked:hover {
+    color: #a8a89d;
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+}
+
+/* Días libres pero que no sirven como salida (estancia mínima o cerrado a salidas) */
+.flatpickr-day.vivi-nopick { color: #c9c9c0; cursor: not-allowed; }
+.flatpickr-day.notAllowed { color: #c9c9c0; cursor: not-allowed; }
+
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg { fill: #0d2d00; }
+.flatpickr-current-month .flatpickr-monthDropdown-months,
+.flatpickr-current-month input.cur-year { font-weight: 700; }
+
+/* Pie con "Clear dates" (el tema pinta de rosa los botones sueltos) */
+.vivi-cal-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 14px 12px; border-top: 1px solid #f0f0ec; }
+.vivi-cal-footer .vivi-cal-clear,
+.vivi-cal-footer .vivi-cal-clear:hover,
+.vivi-cal-footer .vivi-cal-clear:focus,
+.vivi-cal-footer .vivi-cal-clear:active {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    color: #0d2d00 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    font-family: var(--vivi-font, 'Montserrat', sans-serif) !important;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ══ MONEDA: importe real en euros bajo el total ═════════════════════════════ */
+.vivi-sum-eur {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: #f8fae8;
+    border: 1px solid #e3ecab;
+    border-radius: 10px;
+}
+.vivi-sum-eur[hidden] { display: none; }
+.vivi-sum-eur .vivi-sum-pay {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    font-size: 15px; color: #0d2d00; margin-bottom: 6px;
+}
+.vivi-sum-eur .vivi-sum-pay strong { font-size: 17px; font-weight: 700; }
+.vivi-sum-eur p { margin: 0 0 4px; font-size: 11px; line-height: 1.5; color: #666; }
+.vivi-sum-eur .vivi-fx-credit { margin: 6px 0 0; }
+.vivi-sum-eur .vivi-fx-credit a { color: #888; text-decoration: underline; }
+
+/* ══ FILTROS DE LA PÁGINA DE RESULTADOS ═════════════════════════════════════ */
+.vivi-filters {
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 16px;
+    background: var(--vivi-white); border: 1px solid var(--vivi-border);
+    border-radius: 14px; padding: 16px 18px; margin-bottom: 20px;
+    box-shadow: 0 2px 20px rgba(0,0,0,.05); font-family: var(--vivi-font);
+}
+.vivi-filter-field { display: flex; flex-direction: column; gap: 6px; min-width: 130px; flex: 1 1 130px; }
+.vivi-filter-field label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .05em; color: var(--vivi-gray);
+}
+.vivi-filters select {
+    width: 100%; box-sizing: border-box;
+    border: 1px solid var(--vivi-border); border-radius: var(--vivi-radius);
+    padding: 10px 12px; font-size: 14px; color: var(--vivi-dark);
+    background: #fff; font-family: var(--vivi-font); box-shadow: none;
+}
+.vivi-filters select:focus { border-color: var(--vivi-green); outline: none; }
+
+.vivi-filter-check {
+    display: flex; align-items: center; gap: 8px; cursor: pointer;
+    font-size: 14px; font-weight: 600; color: var(--vivi-dark);
+    padding: 10px 4px; text-transform: none; letter-spacing: 0;
+}
+.vivi-filter-check input { width: 18px; height: 18px; accent-color: #bedb00; margin: 0; }
+
+.vivi-filter-actions { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+.vivi-filters .vivi-filter-btn,
+.vivi-filters .vivi-filter-btn:hover,
+.vivi-filters .vivi-filter-btn:focus,
+.vivi-filters .vivi-filter-btn:active {
+    background: var(--vivi-green) !important;
+    color: var(--vivi-green-dark) !important;
+    border: none !important;
+    border-radius: var(--vivi-radius) !important;
+    padding: 11px 22px !important;
+    font-size: 14px !important; font-weight: 700 !important;
+    font-family: var(--vivi-font) !important;
+    box-shadow: none !important; cursor: pointer;
+}
+.vivi-filters .vivi-filter-btn:hover { background: var(--vivi-green-hover) !important; }
+.vivi-filters .vivi-filter-reset { font-size: 13px; color: var(--vivi-gray); text-decoration: underline; }
+.vivi-filters .vivi-filter-reset:hover { color: var(--vivi-dark); }
+
+@media (max-width: 600px) {
+    .vivi-filter-field { flex: 1 1 calc(50% - 16px); }
+    .vivi-filter-actions { width: 100%; margin-left: 0; justify-content: space-between; }
+    .vivi-filters .vivi-filter-btn { flex: 1; }
+}
+
+/* Aviso bajo el calendario: qué toca hacer y cuál es la estancia mínima */
+.vivi-cal-hint { flex: 1; min-height: 16px; font-size: 12px; line-height: 1.4; color: #555; text-align: left; font-family: var(--vivi-font, 'Montserrat', sans-serif); }
+.vivi-cal-hint.is-error { color: #a8321f; font-weight: 600; }
+.vivi-cal-footer .vivi-cal-clear { flex-shrink: 0; }
+
+/* Nota fija bajo el campo de fechas */
+.vivi-min-note { margin: 6px 2px 0; font-size: 12px; color: #666; }
+.vivi-min-note strong { color: var(--vivi-green-dark); }
+
+/* ══ PRECIO MENSUAL EN LAS TARJETAS ════════════════════════════════════════ */
+.vivi-price-note {
+    display: block; font-size: 11px; color: var(--vivi-gray);
+    margin-top: 2px; line-height: 1.3;
+}
+
+/* ══ AVISO DE COBRO EN EUROS ════════════════════════════════════════════════ */
+.vivi-eur-notice {
+    display: flex; align-items: flex-start; gap: 6px;
+    margin: 8px 0 0; padding: 8px 12px;
+    background: #f8fae8; border: 1px solid #e3ecab; border-radius: 8px;
+    font-size: 12px; line-height: 1.5; color: #555;
+}
+.vivi-eur-notice[hidden] { display: none; }
+.vivi-eur-notice svg { flex-shrink: 0; margin-top: 2px; }
+
+/* "from" delante del precio: el precio base es orientativo, el real depende de las fechas */
+.vivi-card-price .vivi-price-from { font-size: 13px; color: var(--vivi-gray); margin-right: 2px; }
+.vivi-booking-price .vivi-price-from { font-size: 14px; color: #888; margin-right: 4px; }
+
+/* Número de registro turístico bajo la ubicación */
+.vivi-single-license { margin-top: 4px; font-size: 13px; color: #666; }
+.vivi-single-license strong { color: var(--vivi-green-dark); font-weight: 600; letter-spacing: .01em; }
+
+/* Características principales (piscina, vistas al mar, wifi, aparcamiento, aire): una fila propia bajo camas/baños/huéspedes */
+.vivi-card-specs .vivi-card-features {
+    flex: 0 0 100%; display: flex; flex-wrap: wrap; gap: 8px 14px;
+    padding-bottom: 12px; margin-bottom: 2px; border-bottom: 1px dashed var(--vivi-border);
+    color: var(--vivi-dark); font-weight: 500;   /* mismo tamaño que el resto; solo se lee con más fuerza */
+}
+
+/* Búsqueda por nombre en la barra de filtros ([vivi_filters search="1"]): ocupa una fila entera, arriba */
+.vivi-filter-search { flex: 1 1 100%; }
+.vivi-filters input[type="search"] {
+    width: 100%; box-sizing: border-box;
+    border: 1px solid var(--vivi-border); border-radius: var(--vivi-radius);
+    padding: 10px 12px; font-size: 14px; color: var(--vivi-dark);
+    background: #fff; font-family: var(--vivi-font); box-shadow: none; -webkit-appearance: none; appearance: none;
+}
+.vivi-filters input[type="search"]:focus { border-color: var(--vivi-green); outline: none; }
+.vivi-filters input[type="search"]::placeholder { color: #9a9a95; }
+
+/* ── SLIDER ([vivi_slider]) ───────────────────────────────────────────────────
+   La misma tarjeta del listado en una fila que se desliza. Se ven 4 a la vez; en pantallas más
+   pequeñas 3, 2 y en móvil una y un trozo de la siguiente. El número lo manda --vivi-cols (columns="4"). */
+.vivi-slider { --vivi-gap: 24px; --n: var(--vivi-cols, 4); position: relative; font-family: var(--vivi-font);
+    max-width: var(--vivi-max, none); margin-left: auto; margin-right: auto; }      /* ancho máximo (max_width="1100"): tarjetas más compactas y centradas */
+.vivi-slider-track {
+    display: flex; gap: var(--vivi-gap);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+    scrollbar-width: none; -ms-overflow-style: none;
+    padding: 8px 4px 22px; margin: -8px -4px -22px; scroll-padding-inline: 4px;      /* aire para la sombra y el salto al pasar el ratón; no mueve nada */
+}
+.vivi-slider-track::-webkit-scrollbar { display: none; }
+.vivi-slider-track:focus-visible { outline: 2px solid var(--vivi-green); outline-offset: 2px; border-radius: 8px; }
+.vivi-slider-item {
+    flex: 0 0 calc( (100% - (var(--n) - 1) * var(--vivi-gap)) / var(--n) );
+    min-width: 0; scroll-snap-align: start;
+    display: flex;
+}
+.vivi-slider-item > .vivi-card { width: 100%; }          /* todas las tarjetas de la fila, igual de altas */
+.vivi-slider .vivi-slider-btn {
+    position: absolute; top: 38%; z-index: 3; transform: translateY(-50%);
+    width: 42px; height: 42px; min-width: 0; min-height: 0; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #fff !important; color: var(--vivi-dark) !important; border: 1px solid var(--vivi-border) !important;
+    box-shadow: 0 4px 16px rgba(0,0,0,.14) !important; cursor: pointer; padding: 0 !important; margin: 0;
+    font-size: 0; line-height: 1; text-transform: none; letter-spacing: 0; text-decoration: none;
+    -webkit-appearance: none; appearance: none;
+    transition: background .2s, color .2s, opacity .2s;
+}
+.vivi-slider .vivi-slider-btn[hidden] { display: none; }
+/* el tema suele pintar de otro color los botones al pasar, al enfocar o al pulsar: aquí siempre blanco, y lima al pasar */
+.vivi-slider .vivi-slider-btn:hover,
+.vivi-slider .vivi-slider-btn:focus,
+.vivi-slider .vivi-slider-btn:active { background: var(--vivi-green) !important; color: var(--vivi-dark) !important; border-color: var(--vivi-green) !important; outline: none; }
+.vivi-slider .vivi-slider-btn:focus:not(:hover):not(:active) { background: #fff !important; border-color: var(--vivi-border) !important; }
+.vivi-slider .vivi-slider-btn:focus-visible { outline: 2px solid var(--vivi-dark); outline-offset: 2px; }
+.vivi-slider .vivi-slider-btn svg { stroke: currentColor; fill: none; }
+.vivi-slider .vivi-slider-prev { left: -14px; }
+.vivi-slider .vivi-slider-next { right: -14px; }
+.vivi-slider-notice { font-size: 13px; color: #8a5a00; background: #fff6df; border: 1px solid #f1d58a; border-radius: 8px; padding: 8px 12px; margin: 0 0 18px; }
+
+@media (max-width: 1100px) { .vivi-slider { --n: min(var(--vivi-cols, 4), 3); } }
+@media (max-width: 760px)  { .vivi-slider { --n: min(var(--vivi-cols, 4), 2); --vivi-gap: 16px; } }
+@media (max-width: 520px)  {
+    .vivi-slider { --n: 1.15; }                           /* una tarjeta y asoma la siguiente */
+    .vivi-slider .vivi-slider-btn { display: none; }      /* en el móvil se desliza con el dedo */
+}
+@media (prefers-reduced-motion: reduce) { .vivi-slider-track { scroll-behavior: auto; } }
+
+
+/* ── SLIDER DE RESEÑAS DE GOOGLE ([vivi_google_reviews]) ──────────────────────
+   Usa el mismo carrusel que [vivi_slider] (flechas, deslizar, movimiento automático). */
+.vivi-gr { font-family: var(--vivi-font); max-width: var(--vivi-max, none); margin-left: auto; margin-right: auto; }
+.vivi-gr-head { text-align: center; margin: 0 0 26px; }
+.vivi-gr-title { margin: 0 0 8px; font-size: 28px; line-height: 1.2; font-weight: 700; color: var(--vivi-dark); }
+.vivi-gr-sum { margin: 0; font-size: 14px; color: var(--vivi-gray); display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.vivi-gr-sum strong { color: var(--vivi-dark); }
+.vivi-gr-sum a { color: var(--vivi-dark); text-decoration: underline; text-underline-offset: 3px; }
+.vivi-gr .vivi-slider--reviews { max-width: none; }                  /* el ancho máximo ya lo marca .vivi-gr */
+.vivi-gr .vivi-slider--reviews .vivi-slider-btn { top: 50%; }
+.vivi-gcard { width: 100%; box-sizing: border-box; background: #fff; border: 1px solid #e7e7e2; border-radius: 14px; padding: 26px 20px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.vivi-gcard-avatar { width: 52px; height: 52px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; font-weight: 600; margin-bottom: 12px; }
+.vivi-gcard-name { font-size: 15px; font-weight: 700; color: var(--vivi-dark); }
+.vivi-gcard-date { font-size: 12px; color: #888; margin: 2px 0 8px; }
+.vivi-gcard-stars { display: inline-flex; gap: 2px; margin-bottom: 12px; min-height: 14px; }
+.vivi-gcard-text { margin: 0; font-size: 14px; line-height: 1.6; color: #444; white-space: pre-line; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; overflow-wrap: anywhere; }
+.vivi-gcard.is-open .vivi-gcard-text { -webkit-line-clamp: unset; line-clamp: unset; display: block; overflow: visible; }
+.vivi-gcard .vivi-gcard-more { margin: 10px 0 0; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; color: #888 !important; font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-transform: none; letter-spacing: 0; }
+.vivi-gcard .vivi-gcard-more:hover, .vivi-gcard .vivi-gcard-more:focus { color: var(--vivi-dark) !important; background: none !important; }
+.vivi-gcard .vivi-gcard-more[hidden] { display: none; }
+@media (max-width: 520px) { .vivi-gr-title { font-size: 22px; } }
+
+
+/* ── CÓDIGO DE DESCUENTO (paso 2 de la reserva) ─────────────────────────────── */
+.vivi-coupon { margin: 14px 0 6px; font-family: var(--vivi-font); }
+.vivi-coupon .vivi-coupon-toggle { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0; color: var(--vivi-dark) !important; font: inherit; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-transform: none; letter-spacing: 0; }
+.vivi-coupon .vivi-coupon-toggle[hidden] { display: none; }
+.vivi-coupon-form { display: flex; gap: 8px; margin-top: 8px; }
+.vivi-coupon-form[hidden] { display: none; }
+.vivi-coupon-form input { flex: 1 1 auto; min-width: 0; height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--vivi-border); border-radius: 8px; font: inherit; font-size: 14px; text-transform: uppercase; background: #fff; color: var(--vivi-dark); }
+.vivi-coupon-form input:focus { outline: 2px solid var(--vivi-green); outline-offset: 1px; }
+.vivi-coupon .vivi-coupon-apply { flex: 0 0 auto; height: 40px; padding: 0 18px !important; border-radius: 8px; border: 0 !important; background: var(--vivi-dark) !important; color: #fff !important; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-transform: none; letter-spacing: 0; }
+.vivi-coupon .vivi-coupon-apply:hover, .vivi-coupon .vivi-coupon-apply:focus { background: #000 !important; color: #fff !important; }
+.vivi-coupon .vivi-coupon-apply:disabled { opacity: .6; cursor: default; }
+.vivi-coupon-msg { margin: 8px 0 0; font-size: 13px; line-height: 1.4; }
+.vivi-coupon-msg[hidden] { display: none; }
+.vivi-coupon-msg[data-kind="err"] { color: #b3261e; }
+.vivi-coupon-msg[data-kind="ok"]  { color: #1b5e20; }
+.vivi-coupon .vivi-coupon-remove { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0; color: inherit !important; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-transform: none; letter-spacing: 0; }
+.vivi-sum-saving { color: #1b5e20; font-size: 13px; font-weight: 600; }
+.vivi-sum-saving[hidden] { display: none; }
